@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+
+# Local databases and runtime data
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+data/
+logs/
+*.log
+
+# Local tools / binaries (kept outside repo history)
+tools/obscura/
+*.exe
+
+# Browser & QA temporary outputs
+.playwright-cli/
+playwright-report/
+test-results/
+tmp/
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

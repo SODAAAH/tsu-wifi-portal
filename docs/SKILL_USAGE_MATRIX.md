@@ -1,0 +1,20 @@
+# Skill Usage Matrix — TSU Smart Wi-Fi
+
+Tracks which verified skills apply to each phase. Only actually installed/available skills are claimed as active; unavailable whitelist names are mapped transparently to available equivalents or manual procedures.
+
+| Phase | Target Skills (Prompt) | Verified Active Skills | Substitutions / Notes | Status |
+| --- | --- | --- | --- | --- |
+| Phase 0 — Local Environment & Skill Setup | `ui-ux-pro-max`, `impeccable`, `frontend-design`, anti-slop, `handoff` | `impeccable`, `frontend-design`, `antislop`, `web-design-guidelines`, `accessibility-compliance`, `interaction-design`, `playwright-cli` | `ui-ux-pro-max` and `handoff` not found locally; Phase 0 docs written directly | **Complete** |
+| Phase 1 — Requirements & Architecture | `ui-ux-pro-max`, `component-reference-design`, `handoff` | `impeccable`, `frontend-design`, `web-design-guidelines`, `accessibility-compliance` | `ui-ux-pro-max`, `component-reference-design`, `handoff` not installed; cover specs directly in Phase 1 docs | Pending |
+| Phase 2 — Design System | `impeccable`, `frontend-design`, `ui-ux-pro-max`, anti-slop, `component-reference-design`, `icons`, `accessibility-compliance` | `impeccable`, `frontend-design`, `antislop`, `accessibility-compliance` | Run `impeccable.cmd context`; read `impeccable/reference/new-work.md` + `craft-floor.md` & `accessibility-compliance/references/wcag-guidelines.md`; icons sourced manually in Phase 3 | Pending |
+| Phase 3 — Asset Download & Local Packaging | `frontend-design`, `icons`, `impeccable`, `performance-optimization` | `frontend-design`, `impeccable` (`reference/optimize.md`), `web-design-guidelines` | `performance-optimization` skipped (Snyk `W013` MEDIUM); `icons` not found locally | Pending |
+| Phase 4 — Frontend Implementation | `frontend-design`, `impeccable`, anti-slop, `component-reference-design`, `icons`, `interaction-design`, `accessibility-compliance` | `frontend-design`, `impeccable`, `antislop`, `interaction-design`, `accessibility-compliance` | Read `interaction-design/references/microinteraction-patterns.md` & `accessibility-compliance/references/aria-patterns.md`; run `antislop` Delivery Gate | Pending |
+| Phase 5 — Backend & Authentication | `web-design-guidelines`, `interaction-design`, `handoff` | `web-design-guidelines`, `interaction-design` | Server-side Express 5, EJS, MSAL Node, isolated mock auth adapter; `handoff` manual | Pending |
+| Phase 6 — Visual & Offline QA | `playwright-cli`, `chrome-devtools`, `impeccable`, anti-slop, `web-design-guidelines`, `accessibility-compliance` | `playwright-cli` (once local binary installed), `chrome-devtools` MCP, `impeccable`, `antislop`, `web-design-guidelines`, `accessibility-compliance` | Confirm browser setup (`obscura` missing; Chrome/Brave available) before running | Pending |
+| Phase 7 — Performance & Functional QA | `playwright-cli`, `chrome-devtools`, `performance-optimization`, `web-design-guidelines`, `accessibility-compliance` | `playwright-cli`, `chrome-devtools` MCP, `impeccable` (`reference/optimize.md`), `web-design-guidelines`, `accessibility-compliance` | `performance-optimization` skipped; use Chrome DevTools traces/Lighthouse + `web-design-guidelines` perf rules | Pending |
+| Phase 8 — Documentation & Handoff | `handoff`, `web-design-guidelines`, `chrome-devtools`, `impeccable` | `web-design-guidelines`, `chrome-devtools` MCP, `impeccable` | `handoff` not found locally; compile complete Phase 8 docs directly | Pending |
+
+## Phase 0 Skill Execution Log
+
+- **Skills applied:** `impeccable`, `frontend-design`, `antislop`, `web-design-guidelines`, `accessibility-compliance`, `interaction-design`, `playwright-cli` (inspected & read `SKILL.md` for all 7; audited `chrome-devtools-plugin` manifest).
+- **Instructions followed:** Verified local OS/hardware/tools before planning; checked existing global skills to avoid duplicate installs; inspected external repos with `--list` and `--audit`; checked `skills.sh` Snyk details; skipped `performance-optimization` due to unresolved Snyk `W013` MEDIUM warning; kept installs strictly project-local inside `.agents/skills/`.

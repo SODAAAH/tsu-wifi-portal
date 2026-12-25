@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "accessibility-compliance": {
+      "commit": "a9ef5575c0232ded3cc5fcdce09bc4cef249d1b5",
+      "computedHash": "c8ad5b5f83e413bb69e7a7ad251662c91e27cdf7db7d104df68b11aab6d3c534",
+      "installMode": "copy",
+      "skillPath": "plugins/ui-design/skills/accessibility-compliance/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "antislop": {
+      "commit": "5768372bf3272c7d59c354cec3a16f5c39d036bc",
+      "computedHash": "8e717fcb76fdd89f9b2e54c555c10630f6a372dc8793832309e7a91e9cfbf799",
+      "installMode": "copy",
+      "skillPath": "skills/antislop/SKILL.md",
+      "source": "muris11/anti-ai-slop",
+      "sourceType": "github"
+    },
+    "impeccable": {
+      "commit": "dfc1d237aa85aace4f0a0b5d3dfd14a41626803a",
+      "computedHash": "f34f224228e2b70c9d32ea14a2ccf90363811e55936fe1f43e7b6d81b966023e",
+      "installMode": "copy",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
+    "interaction-design": {
+      "commit": "a9ef5575c0232ded3cc5fcdce09bc4cef249d1b5",
+      "computedHash": "2f0c4351bcfb4b0d82edea9e01916d7388c9ac37ea5edb951b7c3a3afddf038c",
+      "installMode": "copy",
+      "skillPath": "plugins/ui-design/skills/interaction-design/SKILL.md",
+      "source": "wshobson/agents",
+      "sourceType": "github"
+    },
+    "playwright-cli": {
+      "commit": "e21cc1fbaaff0f57dedc4e1a07f174978f729403",
+      "computedHash": "96f6387ae279535deef88f8cb397c60b5bc4a3902c7f987e1b44920f746cd277",
+      "installMode": "copy",
+      "skillPath": "skills/playwright-cli/SKILL.md",
+      "source": "microsoft/playwright-cli",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
