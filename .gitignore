@@ -20,15 +20,20 @@ data/
 logs/
 *.log
 
-# Local tools / binaries (kept outside repo history)
-tools/obscura/
+# Preserved original source assets (outside public/)
+private/
+
+# Local tools / binaries
+tools/
 *.exe
 
 # Browser & QA temporary outputs
+docs/qa/
 .playwright-cli/
 playwright-report/
 test-results/
 tmp/
+.impeccable/review/
 
 # OS files
 Thumbs.db

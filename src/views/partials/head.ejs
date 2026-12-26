@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#520000">
+  <meta name="description" content="Tarlac State University campus Wi-Fi portal for students, faculty, employees, and authorized visitors.">
+  <title><%= title %></title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/apple-touch-icon.png">
+  <% if (typeof preloadHero !== 'undefined' && preloadHero && typeof campuses !== 'undefined' && campuses.length > 0) { %>
+  <link rel="preload" as="image" href="<%= campuses[0].src %>" imagesrcset="<%= campuses[0].srcset %>" imagesizes="(max-width: 1023px) 100vw, 61vw" fetchpriority="high">
+  <% } %>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/portal.css">
+  <% if (typeof loadCsmCss !== 'undefined' && loadCsmCss) { %>
+  <link rel="stylesheet" href="/css/csm.css">
+  <% } %>
+  <% if (typeof loadMd5Js !== 'undefined' && loadMd5Js) { %>
+  <script src="/js/md5.js" defer></script>
+  <% } %>
+  <script src="/js/portal.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>

@@ -1,0 +1,868 @@
+/* Welcome full-bleed architectural stage & interior editorial pages */
+
+/* === WELCOME PAGE === */
+.portal-stage {
+  flex: 1 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 61%) minmax(0, 39%);
+  min-height: 0;
+  background: var(--tsu-white);
+}
+
+/* Three-campus automatic photographic showcase — ZERO manual controls */
+.campus-stage {
+  position: relative;
+  overflow: hidden;
+  background: var(--tsu-maroon-deep);
+  min-height: 24rem;
+}
+
+.campus-stage__slides {
+  position: absolute;
+  inset: 0;
+}
+
+.campus-stage__slide {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  z-index: 0;
+  will-change: opacity;
+  transform: translateZ(0);
+  transition: opacity var(--duration-crossfade) var(--ease-crossfade);
+  pointer-events: none;
+}
+
+.campus-stage__slide.is-active {
+  opacity: 1;
+  z-index: 2;
+}
+
+.campus-stage__slide.is-outgoing {
+  opacity: 1;
+  z-index: 1;
+}
+
+.campus-stage__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.campus-stage__img--main-1 { object-position: 50% 62%; }
+.campus-stage__img--lucinda-1 { object-position: 50% 56%; }
+.campus-stage__img--san-isidro-1 { object-position: 48% 88%; }
+.campus-stage__img--main-2 { object-position: 40% 44%; }
+.campus-stage__img--lucinda-2 { object-position: 50% 42%; }
+.campus-stage__img--main-3 { object-position: 50% 78%; }
+.campus-stage__img--lucinda-3 { object-position: 50% 10%; }
+
+/* Editorial bottom scrim for unmistakable legibility across every photo */
+.campus-stage__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background:
+    linear-gradient(
+      to top,
+      rgba(36, 4, 4, 0.94) 0%,
+      rgba(36, 4, 4, 0.62) 30%,
+      rgba(28, 12, 12, 0.18) 58%,
+      rgba(28, 12, 12, 0.08) 100%
+    );
+  pointer-events: none;
+}
+
+.campus-stage__overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: clamp(1.25rem, 2vw, 1.75rem) clamp(1.5rem, 3vw, 2.75rem) clamp(1.75rem, 2.4vw, 2.25rem);
+  color: var(--tsu-white);
+}
+
+.campus-stage__caption-slot {
+  position: relative;
+  min-height: clamp(2.1rem, 3.6vw, 3.25rem);
+}
+
+.campus-stage__caption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 3vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--tsu-white);
+  opacity: 0;
+  will-change: opacity;
+  transform: translateZ(0);
+  transition: opacity var(--duration-crossfade) var(--ease-crossfade);
+  white-space: nowrap;
+}
+
+.campus-stage__caption.is-active {
+  opacity: 1;
+}
+
+/* Sign-in architectural rail (flush white surface, NOT a floating card) */
+.signin-rail {
+  background: var(--tsu-white);
+  border-left: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2.5vw, 2.5rem) clamp(1.25rem, 2.8vw, 2.5rem);
+}
+
+.signin-panel {
+  width: 100%;
+  max-width: 27.5rem; /* 440px inside 39% desktop rail */
+  display: flex;
+  flex-direction: column;
+}
+
+.signin-panel__intro {
+  margin-bottom: 1.35rem;
+}
+
+.signin-panel__eyebrow {
+  margin: 0 0 0.45rem;
+  font-family: var(--font-sans);
+  font-size: 0.75rem; /* 12px */
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #800000;
+}
+
+.signin-panel__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 2.1875rem; /* 35px desktop/laptop */
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #1c1917;
+}
+
+.signin-panel__subtitle {
+  margin: 0.5rem 0 0;
+  font-size: 1rem; /* 16px */
+  font-weight: 400;
+  line-height: 1.5;
+  color: #4e4641;
+}
+
+.signin-panel__notice {
+  margin-bottom: var(--space-4);
+}
+
+.signin-form {
+  margin: 0;
+}
+
+.auth-method {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.auth-method__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 1rem; /* 16px semibold */
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.auth-separator {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-5) 0;
+  color: var(--ink-muted);
+  font-size: 0.875rem; /* 14px */
+  font-weight: 600;
+}
+
+.auth-separator::before,
+.auth-separator::after {
+  content: "";
+  flex: 1 1 auto;
+  border-top: 1px solid var(--border);
+}
+
+.voucher-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.voucher-form--standalone {
+  margin-top: var(--space-4);
+  max-width: 26rem;
+}
+
+.voucher-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.voucher-label {
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 600;
+  color: #1c1917;
+}
+
+.voucher-input {
+  width: 100%;
+  min-height: 50px;
+  padding: 0.7rem 0.95rem;
+  background: var(--tsu-white);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-control);
+  font-size: 1rem; /* 16px */
+  color: #1c1917;
+  transition: border-color var(--duration-fast) var(--ease-editorial),
+              background-color var(--duration-fast) var(--ease-editorial),
+              box-shadow var(--duration-fast) var(--ease-editorial);
+}
+
+.voucher-input::placeholder {
+  font-size: 0.9375rem; /* 15px */
+  color: #5e5650;
+}
+
+.voucher-input:hover {
+  border-color: var(--tsu-maroon);
+}
+
+.voucher-input:focus-visible {
+  outline: 2px solid var(--tsu-maroon);
+  outline-offset: 0;
+  box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.14);
+}
+
+.voucher-input[aria-invalid="true"] {
+  border-color: var(--state-error-ink);
+  background: var(--state-error-bg);
+}
+
+/* Crisp single red error focus treatment — zero muddy gold+red overlap */
+.voucher-input[aria-invalid="true"]:focus-visible {
+  outline: none;
+  border-color: var(--state-error-ink);
+  box-shadow: 0 0 0 3px rgba(143, 29, 29, 0.18);
+}
+
+.password-wrap {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.password-wrap__input {
+  padding-right: 3.15rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.15rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius-control);
+  color: var(--ink-secondary);
+  cursor: pointer;
+}
+
+.password-toggle:hover {
+  background: var(--surface-subtle);
+  color: var(--tsu-maroon-deep);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--tsu-maroon);
+  outline-offset: -2px;
+  box-shadow: none;
+}
+
+.voucher-error {
+  margin: 0.15rem 0 0;
+  font-size: 0.875rem; /* 14px */
+  font-weight: 600;
+  color: var(--state-error-ink);
+}
+
+.voucher-error[hidden] {
+  display: none;
+}
+
+.voucher-unavail-note {
+  margin-bottom: var(--space-5);
+}
+
+.signin-btn {
+  min-height: 50px;
+  font-size: 1rem; /* 16px semibold */
+  font-weight: 600;
+  letter-spacing: 0.005em;
+}
+
+.signin-btn.btn--voucher {
+  min-height: 50px;
+  font-size: 1rem; /* 16px semibold */
+}
+
+.signin-btn__icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+}
+
+.signin-panel__meta {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.signin-panel__support-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-5);
+}
+
+.signin-panel__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 600;
+  color: var(--tsu-maroon);
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.signin-panel__link:hover {
+  color: var(--tsu-maroon-deep);
+}
+
+/* === INTERIOR PAGES === */
+.interior-shell {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 4.25rem) clamp(1rem, 3vw, 2.5rem) clamp(2.5rem, 5vw, 4.5rem);
+}
+
+.interior-shell--centered {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(1.5rem, 3.5vw, 3rem);
+  padding-bottom: clamp(1.5rem, 3.5vw, 3rem);
+}
+
+.interior-narrow {
+  width: 100%;
+  max-width: 42rem;
+  margin: 0 auto;
+}
+
+.status-sheet__receipt {
+  margin-bottom: var(--space-4);
+}
+
+.page-header {
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--border);
+}
+
+.page-header__title {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  color: var(--tsu-maroon-deep);
+  text-wrap: balance;
+}
+
+.page-header__lead {
+  margin: var(--space-3) 0 0;
+  max-width: 65ch;
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--ink-secondary);
+}
+
+/* Workflow progress bar (shown ONLY inside authenticated connection workflow) */
+.workflow-steps {
+  list-style: none;
+  margin: 0 0 var(--space-6);
+  padding: 0 0 var(--space-4);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+}
+
+.workflow-steps__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.8125rem; /* 13px */
+  color: var(--ink-muted);
+}
+
+.workflow-steps__dot {
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.workflow-steps__item--done {
+  color: var(--state-success-ink);
+  font-weight: 600;
+}
+
+.workflow-steps__item--done .workflow-steps__dot {
+  background: var(--state-success-ink);
+  border-color: var(--state-success-ink);
+  color: var(--tsu-white);
+}
+
+.workflow-steps__item--current {
+  color: var(--tsu-maroon-deep);
+  font-weight: 700;
+}
+
+.workflow-steps__item--current .workflow-steps__dot {
+  background: var(--tsu-maroon);
+  border-color: var(--tsu-maroon);
+  color: var(--tsu-white);
+}
+
+/* Clean paper panel for status, auth-error, eligibility, connect */
+.status-sheet {
+  background: var(--tsu-white);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--tsu-maroon);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.status-sheet--success {
+  border-top-color: var(--state-success-ink);
+}
+
+.status-sheet--warning {
+  border-top-color: var(--tsu-gold-rule);
+}
+
+.status-sheet--error {
+  border-top-color: var(--state-error-ink);
+}
+
+.status-sheet__heading {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-serif);
+  font-size: 1.5625rem; /* 25px (24-26px target) */
+  font-weight: 700;
+  line-height: 1.22;
+  color: #1c1917;
+  text-wrap: balance;
+}
+
+.status-sheet__body {
+  margin: 0 0 var(--space-5);
+  max-width: 60ch;
+  font-size: 0.96875rem; /* 15.5px (15-16px target) */
+  line-height: 1.62;
+  color: #4e4641;
+}
+
+.status-sheet__reference {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin: 0 0 var(--space-6);
+  padding: var(--space-3) var(--space-5);
+  background: var(--surface-page);
+  border: 1px solid var(--border);
+}
+
+.status-sheet__ref-label {
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--ink-muted);
+}
+
+.status-sheet__ref-value {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--tsu-maroon-deep);
+  font-variant-numeric: tabular-nums;
+}
+
+.status-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+/* Editorial prose sections (Help & Privacy) */
+.prose-article {
+  background: var(--tsu-white);
+  border: 1px solid var(--border);
+  padding: clamp(1.5rem, 3.5vw, 2.75rem);
+}
+
+.prose-section + .prose-section {
+  margin-top: var(--space-8);
+  padding-top: var(--space-6);
+  border-top: 1px solid var(--border);
+}
+
+.prose-section h2 {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--tsu-maroon-deep);
+}
+
+.prose-section p,
+.prose-section li {
+  max-width: 68ch;
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--ink-secondary);
+}
+
+.prose-section p {
+  margin: 0 0 var(--space-3);
+}
+
+.prose-section ul,
+.prose-section ol {
+  margin: var(--space-2) 0 var(--space-4);
+  padding-left: 1.35rem;
+}
+
+.prose-section li + li {
+  margin-top: var(--space-2);
+}
+
+.support-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-6);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+}
+
+@media (max-width: 680px) {
+  .support-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.support-list__item {
+  border-top: 2px solid var(--tsu-maroon);
+  padding-top: var(--space-3);
+}
+
+.support-list dt {
+  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.support-list dd {
+  margin: 0;
+  font-size: var(--text-sm);
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+
+/* Large desktop scaling (>= 1920px) while preserving 61% / 39% balance */
+@media (min-width: 1920px) {
+  .signin-panel {
+    max-width: 27.5rem; /* 440px */
+  }
+
+  .signin-panel__title {
+    font-size: 2.25rem; /* 36px large desktop */
+  }
+}
+
+/* Mid desktop (>= 1440px .. 1919px) */
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .signin-panel {
+    max-width: 27.5rem; /* 440px */
+  }
+
+  .signin-panel__title {
+    font-size: 2.1875rem; /* 35px */
+  }
+}
+
+/* Compact laptop spacing (<= 780px tall) — tighten spacing ONLY, preserve full typography */
+@media (min-width: 1024px) and (max-height: 780px) {
+  .signin-rail {
+    padding: 0.875rem clamp(1.25rem, 2.5vw, 2.25rem);
+  }
+
+  .signin-panel__intro {
+    margin-bottom: 1rem;
+  }
+
+  .auth-method {
+    gap: 0.45rem;
+  }
+
+  .auth-separator {
+    margin: 0.75rem 0;
+  }
+
+  .voucher-form {
+    gap: 0.6rem;
+  }
+
+  .voucher-field {
+    gap: 0.25rem;
+  }
+
+  .signin-panel__meta {
+    margin-top: 0.75rem;
+    padding-top: 0.3rem;
+  }
+}
+
+/* === RESPONSIVE WELCOME STAGE === */
+@media (max-width: 1023px) {
+  .portal-stage {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .campus-stage {
+    min-height: 0;
+    height: clamp(220px, 34svh, 360px);
+  }
+
+  .campus-stage__caption-slot {
+    min-height: clamp(1.75rem, 5vw, 2.5rem);
+  }
+
+  .campus-stage__caption {
+    font-size: clamp(1.375rem, 5vw, 2.15rem);
+  }
+
+  .signin-rail {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    align-items: flex-start;
+    padding: var(--space-6) clamp(1rem, 4vw, 2rem) var(--space-8);
+  }
+
+  .signin-panel {
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+
+  .signin-panel__intro {
+    margin-bottom: var(--space-4);
+  }
+
+  .signin-panel__title {
+    font-size: 2rem; /* 32px tablet */
+  }
+}
+
+/* Mobile landscape phones (e.g. 667x375, 844x390) */
+@media (max-width: 932px) and (max-height: 500px) and (orientation: landscape) {
+  .portal-stage {
+    grid-template-columns: minmax(0, 1fr) minmax(20rem, 52vw);
+    min-height: 0;
+  }
+
+  .campus-stage {
+    height: auto;
+    min-height: 100%;
+  }
+
+  .campus-stage__overlay {
+    padding: var(--space-4);
+  }
+
+  .campus-stage__caption {
+    font-size: 1.25rem;
+  }
+
+  .signin-rail {
+    border-top: 0;
+    border-left: 1px solid var(--border);
+    padding: var(--space-4) var(--space-5);
+  }
+}
+
+@media (max-width: 480px) {
+  .campus-stage {
+    height: clamp(190px, 26svh, 225px);
+  }
+
+  .campus-stage__overlay {
+    padding: 0.75rem 1rem 0.95rem;
+  }
+
+  .campus-stage__caption-slot {
+    min-height: 1.55rem;
+  }
+
+  .campus-stage__caption {
+    font-size: 1.25rem;
+  }
+
+  .signin-rail {
+    padding: 1rem 1rem 1.25rem;
+  }
+
+  .signin-panel {
+    max-width: none;
+  }
+
+  .signin-panel__intro {
+    margin-bottom: 0.875rem;
+  }
+
+  .signin-panel__title {
+    font-size: 1.875rem; /* 30px mobile */
+  }
+
+  .signin-panel__subtitle {
+    font-size: 1rem; /* 16px */
+  }
+
+  .auth-separator {
+    margin: 0.875rem 0;
+  }
+
+  .status-sheet__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 389px) {
+  .campus-stage {
+    height: clamp(148px, 24svh, 165px);
+  }
+
+  .campus-stage__overlay {
+    padding: 0.5rem 0.75rem 0.75rem;
+  }
+
+  .campus-stage__caption-slot {
+    min-height: 1.35rem;
+  }
+
+  .campus-stage__caption {
+    font-size: 1.15rem;
+  }
+
+  .signin-rail {
+    padding: 0.75rem 1rem 1rem;
+  }
+
+  .signin-panel__intro {
+    margin-bottom: 0.65rem;
+  }
+
+  .signin-panel__title {
+    font-size: 1.75rem; /* 28px small phone */
+    line-height: 1.15;
+  }
+
+  .signin-panel__subtitle {
+    margin-top: 0.4rem;
+    font-size: 0.9375rem;
+    line-height: 1.45;
+  }
+
+  .auth-method {
+    gap: 0.3rem;
+  }
+
+  .auth-separator {
+    margin: 0.55rem 0;
+  }
+
+  .voucher-form {
+    gap: 0.45rem;
+  }
+
+  .voucher-field {
+    gap: 0.2rem;
+  }
+
+  .voucher-input {
+    min-height: 48px;
+  }
+
+  .signin-panel__meta {
+    margin-top: 0.5rem;
+    padding-top: 0.25rem;
+  }
+
+  .signin-panel__support-row {
+    gap: 0 var(--space-4);
+  }
+}
+
+/* Per-slide focal framing for wide/short phone viewports so the main landmark is always centered */
+@media (max-width: 767px) {
+  .campus-stage__img--main-1 { object-position: 50% 72%; }
+  .campus-stage__img--lucinda-1 { object-position: 50% 68%; }
+  .campus-stage__img--san-isidro-1 { object-position: 48% 72%; }
+  .campus-stage__img--main-2 { object-position: 48% 42%; }
+  .campus-stage__img--lucinda-2 { object-position: 50% 34%; }
+  .campus-stage__img--main-3 { object-position: 50% 56%; }
+  .campus-stage__img--lucinda-3 { object-position: 50% 24%; }
+}

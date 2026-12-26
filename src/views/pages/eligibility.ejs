@@ -1,0 +1,26 @@
+<%- include('../partials/head', { title, preloadHero: false, loadCsmCss: false }) %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="interior-shell">
+  <div class="interior-narrow">
+    <%- include('../partials/steps', { steps }) %>
+
+    <section class="status-sheet <%= isEligible ? 'status-sheet--success' : 'status-sheet--warning' %>" aria-labelledby="eligibility-heading">
+      <h1 id="eligibility-heading" class="status-sheet__heading">
+        <%= isEligible ? 'Account verified.' : 'Account verification required.' %>
+      </h1>
+      <% if (displayName) { %>
+      <p class="status-sheet__body">Signed in as <strong><%= displayName %></strong>.</p>
+      <% } %>
+      <p class="status-sheet__body"><%= outcome.message %></p>
+      <div class="status-sheet__actions">
+        <a class="btn btn--primary" href="<%= nextHref %>"><%= nextLabel %></a>
+        <% if (!isEligible) { %>
+        <a class="btn btn--secondary" href="/">Return to sign-in</a>
+        <% } %>
+      </div>
+    </section>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,51 @@
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand-mark" href="/">
+        <picture>
+          <source srcset="/images/tsu-seal.webp" type="image/webp">
+          <img class="brand-mark__seal" src="/images/tsu-seal.png" alt="Tarlac State University official seal" width="40" height="40">
+        </picture>
+        <span class="brand-mark__text">
+          <span class="brand-mark__name">Tarlac State University</span>
+          <span class="brand-mark__service">Campus Wi-Fi Portal</span>
+        </span>
+      </a>
+
+      <% if (!(typeof isHomePage !== 'undefined' && isHomePage)) { %>
+      <button
+        type="button"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="site-nav-menu"
+        aria-label="Toggle navigation menu"
+        data-nav-toggle
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span class="nav-toggle__label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav-menu" aria-label="Portal navigation" data-nav-menu>
+        <ul class="site-nav__list">
+          <li>
+            <a class="site-nav__link" href="/help"<%- activeNav === 'help' ? ' aria-current="page"' : '' %>>Help</a>
+          </li>
+          <li>
+            <a class="site-nav__link" href="/privacy"<%- activeNav === 'privacy' ? ' aria-current="page"' : '' %>>Data Privacy Notice</a>
+          </li>
+          <% if (isAuthenticated) { %>
+          <li>
+            <form class="site-nav__form" method="post" action="/auth/logout">
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+              <button class="site-nav__button" type="submit">Sign out</button>
+            </form>
+          </li>
+          <% } %>
+        </ul>
+      </nav>
+      <% } %>
+    </div>
+  </header>

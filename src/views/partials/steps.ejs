@@ -1,0 +1,12 @@
+<% if (Array.isArray(steps) && steps.length) { %>
+<nav aria-label="Connection progress">
+  <ol class="workflow-steps">
+    <% steps.forEach(function (step, index) { %>
+      <li class="workflow-steps__item workflow-steps__item--<%= step.state %>"<%- step.state === 'current' ? ' aria-current="step"' : '' %>>
+        <span class="workflow-steps__dot" aria-hidden="true"><%= step.state === 'done' ? '✓' : (index + 1) %></span>
+        <span><%= step.label %></span>
+      </li>
+    <% }); %>
+  </ol>
+</nav>
+<% } %>

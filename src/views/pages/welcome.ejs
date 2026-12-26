@@ -1,0 +1,176 @@
+<%- include('../partials/head', { title, preloadHero: true, loadCsmCss: false, loadMd5Js: true }) %>
+<%- include('../partials/header', { isHomePage: true }) %>
+
+<main id="main-content" class="portal-stage">
+  <section class="campus-stage" aria-label="Tarlac State University campuses" data-campus-stage>
+    <div class="campus-stage__slides">
+      <% campuses.forEach(function (campus, index) { %>
+      <figure
+        class="campus-stage__slide<%= index === 0 ? ' is-active' : '' %>"
+        data-campus-slide
+        <%- index === 0 ? '' : 'aria-hidden="true"' %>
+      >
+        <img
+          class="campus-stage__img campus-stage__img--<%= campus.id %>"
+          <% if (index === 0) { %>
+          src="<%= campus.src %>"
+          srcset="<%= campus.srcset %>"
+          sizes="(max-width: 1023px) 100vw, 61vw"
+          fetchpriority="high"
+          decoding="sync"
+          <% } else { %>
+          src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw=="
+          data-src="<%= campus.src %>"
+          data-srcset="<%= campus.srcset %>"
+          sizes="(max-width: 1023px) 100vw, 61vw"
+          decoding="async"
+          <% } %>
+          alt="<%= campus.alt %>"
+          width="<%= campus.width %>"
+          height="<%= campus.height %>"
+        >
+      </figure>
+      <% }); %>
+    </div>
+
+    <div class="campus-stage__scrim" aria-hidden="true"></div>
+
+    <div class="campus-stage__overlay" aria-live="off">
+      <div class="campus-stage__caption-slot">
+        <% campuses.forEach(function (campus, index) { %>
+        <p class="campus-stage__caption<%= index === 0 ? ' is-active' : '' %>" data-campus-caption><%= campus.label %></p>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <section class="signin-rail" aria-labelledby="signin-heading">
+    <div class="signin-panel">
+      <div class="signin-panel__intro">
+        <p class="signin-panel__eyebrow">Welcome to TSU Campus Wi-Fi</p>
+        <h1 id="signin-heading" class="signin-panel__title">Connect to campus Wi-Fi</h1>
+        <p class="signin-panel__subtitle">Choose your preferred access method.</p>
+      </div>
+
+      <% if (notice) { %>
+      <div class="notice notice--info signin-panel__notice" role="status">
+        <%= notice %>
+      </div>
+      <% } %>
+
+      <% if (voucherError) { %>
+      <div class="notice notice--error signin-panel__notice" role="alert">
+        <%= voucherError %>
+      </div>
+      <% } %>
+
+      <!-- Option A: Microsoft Account (work or school) -->
+      <div class="auth-method">
+        <h2 class="auth-method__title">Microsoft Account</h2>
+        <form class="signin-form" method="post" action="/auth/microsoft" data-busy-form>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button
+            type="submit"
+            class="btn btn--microsoft btn--block signin-btn"
+            data-busy-text="Redirecting to Microsoft…"
+          >
+            <svg class="signin-btn__icon" viewBox="0 0 21 21" aria-hidden="true" focusable="false">
+              <rect x="1" y="1" width="9" height="9" fill="#f25022"></rect>
+              <rect x="11" y="1" width="9" height="9" fill="#7fba00"></rect>
+              <rect x="1" y="11" width="9" height="9" fill="#00a4ef"></rect>
+              <rect x="11" y="11" width="9" height="9" fill="#ffb900"></rect>
+            </svg>
+            <span data-busy-label>Sign in with Microsoft</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="auth-separator" role="separator">
+        <span>or</span>
+      </div>
+
+      <!-- Option B: Wi-Fi Voucher -->
+      <div class="auth-method">
+        <h2 class="auth-method__title">Wi-Fi Voucher</h2>
+        <form
+          class="voucher-form"
+          method="post"
+          action="/auth/voucher/start"
+          data-voucher-form
+          novalidate
+        >
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+          <div class="voucher-field">
+            <label class="voucher-label" for="voucher-username">Voucher Username</label>
+            <input
+              id="voucher-username"
+              class="voucher-input"
+              type="text"
+              name="username"
+              placeholder="Enter voucher username"
+              autocomplete="username"
+              autocapitalize="none"
+              spellcheck="false"
+              maxlength="128"
+              required
+              aria-invalid="<%= voucherUsernameError ? 'true' : 'false' %>"
+              aria-describedby="err-voucher-username"
+            >
+            <p class="voucher-error" id="err-voucher-username" role="alert"<%- voucherUsernameError ? '' : ' hidden' %>><%= voucherUsernameError || '' %></p>
+          </div>
+
+          <div class="voucher-field">
+            <label class="voucher-label" for="voucher-password">Voucher Password</label>
+            <div class="password-wrap">
+              <input
+                id="voucher-password"
+                class="voucher-input password-wrap__input"
+                type="password"
+                name="password"
+                placeholder="Enter voucher password"
+                autocomplete="current-password"
+                maxlength="256"
+                required
+                aria-invalid="<%= voucherPasswordError ? 'true' : 'false' %>"
+                aria-describedby="err-voucher-password"
+              >
+              <button
+                type="button"
+                class="password-toggle"
+                data-password-toggle="voucher-password"
+                aria-pressed="false"
+                aria-label="Show password"
+              >
+                <svg data-eye-open width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <svg data-eye-closed hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                  <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"></path>
+                  <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"></path>
+                  <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                  <line x1="1" y1="1" x2="23" y2="23"></line>
+                </svg>
+              </button>
+            </div>
+            <p class="voucher-error" id="err-voucher-password" role="alert"<%- voucherPasswordError ? '' : ' hidden' %>><%= voucherPasswordError || '' %></p>
+          </div>
+
+          <button type="submit" class="btn btn--voucher btn--block signin-btn">
+            <span data-busy-label>Continue with Voucher</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="signin-panel__meta">
+        <div class="signin-panel__support-row">
+          <a class="signin-panel__link" href="/help">Having trouble connecting?</a>
+          <a class="signin-panel__link" href="/privacy">Data Privacy Notice</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<%- include('../partials/footer') %>

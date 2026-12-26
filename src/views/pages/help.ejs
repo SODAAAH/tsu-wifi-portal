@@ -1,0 +1,54 @@
+<%- include('../partials/head', { title, preloadHero: false, loadCsmCss: false }) %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="interior-shell">
+  <div class="interior-narrow">
+    <header class="page-header">
+      <h1 class="page-header__title">Connection Help</h1>
+      <p class="page-header__lead">
+        Guidance for signing in and connecting your device to Tarlac State University campus Wi-Fi.
+      </p>
+    </header>
+
+    <article class="prose-article">
+      <section class="prose-section">
+        <h2>Before you sign in</h2>
+        <ul>
+          <li>Make sure your device is connected to the official Tarlac State University Wi-Fi network.</li>
+          <li>Have your active university Microsoft 365 account credentials ready. Never enter your Microsoft password on any page outside the official Microsoft sign-in prompt.</li>
+          <li>If this portal does not appear automatically, open a web browser and visit the portal address shown by your campus network.</li>
+        </ul>
+      </section>
+
+      <section class="prose-section">
+        <h2>If sign-in cannot be completed</h2>
+        <ol>
+          <li>Wait a moment and return to the sign-in screen to try again.</li>
+          <li>Turn Wi-Fi off and back on, then confirm you are connected to the TSU campus network rather than mobile data.</li>
+          <li>Close and reopen your browser or captive portal window to start a fresh session.</li>
+          <li>If you still cannot connect, visit the nearest campus IT support desk for assistance with your university account or device.</li>
+        </ol>
+      </section>
+
+      <section class="prose-section">
+        <h2>Campus locations</h2>
+        <dl class="support-list">
+          <div class="support-list__item">
+            <dt>Main Campus</dt>
+            <dd>Romulo Boulevard, San Vicente, Tarlac City</dd>
+          </div>
+          <div class="support-list__item">
+            <dt>Lucinda Campus</dt>
+            <dd>Brgy. Binauganan, Tarlac City</dd>
+          </div>
+          <div class="support-list__item">
+            <dt>San Isidro Campus</dt>
+            <dd>Brgy. San Isidro, Tarlac City</dd>
+          </div>
+        </dl>
+      </section>
+    </article>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

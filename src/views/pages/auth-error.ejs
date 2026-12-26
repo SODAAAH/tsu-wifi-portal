@@ -1,0 +1,17 @@
+<%- include('../partials/head', { title, preloadHero: false, loadCsmCss: false }) %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="interior-shell interior-shell--centered">
+  <div class="interior-narrow">
+    <section class="status-sheet status-sheet--error" aria-labelledby="auth-error-heading">
+      <h1 id="auth-error-heading" class="status-sheet__heading">Sign-in could not be completed</h1>
+      <p class="status-sheet__body"><%= errorMessage %></p>
+      <div class="status-sheet__actions">
+        <a class="btn btn--primary" href="/">Return to sign-in</a>
+        <a class="btn btn--secondary" href="/help">Connection help</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

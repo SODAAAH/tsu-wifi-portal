@@ -1,0 +1,36 @@
+<%- include('../partials/head', { title, preloadHero: false, loadCsmCss: false }) %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="interior-shell interior-shell--centered">
+  <div class="interior-narrow">
+    <%- include('../partials/steps', { steps }) %>
+
+    <section class="status-sheet <%= lastNetwork ? 'status-sheet--error' : '' %>" aria-labelledby="connect-heading">
+      <h1 id="connect-heading" class="status-sheet__heading">
+        <%= lastNetwork ? 'Unable to establish your Wi-Fi connection' : 'Ready to connect your device' %>
+      </h1>
+
+      <% if (typeof csmReceipt !== 'undefined' && csmReceipt) { %>
+      <div class="notice notice--success status-sheet__receipt" role="status">
+        Thank you for your feedback. Survey reference: <strong><%= csmReceipt.controlNo %></strong>
+      </div>
+      <% } %>
+
+      <p class="status-sheet__body">
+        <%= lastNetwork ? lastNetwork.message : 'Request campus Wi-Fi access for this device using your verified university session.' %>
+      </p>
+
+      <div class="status-sheet__actions">
+        <form method="post" action="/connect" data-busy-form>
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="btn btn--primary" data-busy-text="Connecting…">
+            <span data-busy-label><%= lastNetwork ? 'Try again' : 'Connect to Campus Wi-Fi' %></span>
+          </button>
+        </form>
+        <a class="btn btn--secondary" href="/help">Connection help</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

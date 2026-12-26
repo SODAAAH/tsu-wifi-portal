@@ -1,0 +1,39 @@
+<%- include('../partials/head', { title, preloadHero: false, loadCsmCss: false }) %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="interior-shell interior-shell--centered">
+  <div class="interior-narrow">
+    <% if (typeof steps !== 'undefined' && steps) { %>
+      <%- include('../partials/steps', { steps }) %>
+    <% } %>
+
+    <section class="status-sheet<%= tone ? ' status-sheet--' + tone : '' %>" aria-labelledby="status-heading">
+      <h1 id="status-heading" class="status-sheet__heading"><%= heading %></h1>
+      <p class="status-sheet__body"><%= message %></p>
+
+      <% if (typeof referenceValue !== 'undefined' && referenceValue) { %>
+      <div class="status-sheet__reference">
+        <span class="status-sheet__ref-label"><%= referenceLabel || 'Reference' %></span>
+        <span class="status-sheet__ref-value"><%= referenceValue %></span>
+      </div>
+      <% } %>
+
+      <div class="status-sheet__actions">
+        <% if (actionHref && actionLabel) { %>
+        <a class="btn btn--primary" href="<%= actionHref %>"><%= actionLabel %></a>
+        <% } %>
+        <% if (typeof secondaryHref !== 'undefined' && secondaryHref && secondaryLabel) { %>
+        <a class="btn btn--secondary" href="<%= secondaryHref %>"><%= secondaryLabel %></a>
+        <% } %>
+        <% if (typeof showLogout !== 'undefined' && showLogout) { %>
+        <form method="post" action="/auth/logout">
+          <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+          <button type="submit" class="btn btn--secondary">Log out</button>
+        </form>
+        <% } %>
+      </div>
+    </section>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

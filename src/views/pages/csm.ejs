@@ -1,0 +1,412 @@
+<%- include('../partials/head', { title, preloadHero: false, loadCsmCss: true }) %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="csm-shell">
+  <% if (steps) { %>
+    <%- include('../partials/steps', { steps }) %>
+  <% } %>
+
+  <article class="csm-sheet" aria-labelledby="csm-heading">
+    <header class="csm-letterhead">
+      <picture>
+        <source srcset="/images/tsu-seal.webp" type="image/webp">
+        <img class="csm-letterhead__seal" src="/images/tsu-seal.png" alt="Tarlac State University official seal" width="72" height="72">
+      </picture>
+      <div class="csm-letterhead__center">
+        <p class="csm-letterhead__org"><%= form.institution %></p>
+        <h1 id="csm-heading" class="csm-letterhead__title"><%= form.heading %></h1>
+      </div>
+      <div class="csm-letterhead__control">
+        <span>Control No:</span>
+        <span class="csm-letterhead__control-val"><%= form.controlTemplate %></span>
+      </div>
+    </header>
+
+    <p class="csm-intro"><%= form.intro %></p>
+
+    <% if (errors && errors.length > 0) {
+      const sqdErrors = errors.filter(function (e) { return /^sqd[0-8]$/.test(e.field); });
+      const nonSqdErrors = errors.filter(function (e) { return !/^sqd[0-8]$/.test(e.field); });
+      const sqdIndices = sqdErrors.map(function (e) { return Number(e.field.slice(3)); }).sort(function (a, b) { return a - b; });
+      const sqdRanges = [];
+      for (let i = 0; i < sqdIndices.length; i++) {
+        let start = sqdIndices[i];
+        let end = start;
+        while (i + 1 < sqdIndices.length && sqdIndices[i + 1] === end + 1) {
+          end = sqdIndices[++i];
+        }
+        sqdRanges.push(start === end ? 'SQD' + start : 'SQD' + start + '–SQD' + end);
+      }
+      const summaryItems = nonSqdErrors.slice();
+      if (sqdErrors.length > 0) {
+        summaryItems.push({
+          field: 'sqd' + sqdIndices[0],
+          message: sqdErrors.length === 1
+            ? '1 Service Quality question requires a response (' + sqdRanges[0] + ')'
+            : sqdErrors.length + ' Service Quality questions require a response (' + sqdRanges.join(', ') + ')'
+        });
+      }
+    %>
+    <div
+      class="csm-error-summary"
+      id="csm-error-summary"
+      role="alert"
+      tabindex="-1"
+      aria-labelledby="csm-error-summary-title"
+    >
+      <p id="csm-error-summary-title" class="csm-error-summary__title">
+        Please review the highlighted items before submitting (<%= errors.length %> <%= errors.length === 1 ? 'issue' : 'issues' %>).
+      </p>
+      <ul class="csm-error-summary__list">
+        <% summaryItems.forEach(function (err) { %>
+        <li><a href="#field-<%= err.field %>"><%= err.message %></a></li>
+        <% }); %>
+      </ul>
+    </div>
+    <% } %>
+
+    <form method="post" action="/csm" novalidate data-csm-form data-busy-form>
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+      <!-- Section 1: Client Information -->
+      <fieldset class="csm-section">
+        <legend class="csm-section__legend">Client Information</legend>
+
+        <div class="csm-grid">
+          <div class="csm-col-12 csm-field" id="field-clientType">
+            <fieldset class="csm-section">
+              <legend class="csm-label">
+                <%= form.clientTypeLabel %>
+                <span class="csm-label__fil">(<%= form.clientTypeLabelFil %>)</span>
+              </legend>
+              <div class="csm-choice-grid">
+                <% form.clientTypes.forEach(function (opt) { %>
+                <label class="csm-option">
+                  <input
+                    type="radio"
+                    name="clientType"
+                    value="<%= opt.value %>"
+                    <%= values.clientType === opt.value ? 'checked' : '' %>
+                    required
+                  >
+                  <span class="csm-option__text">
+                    <%= opt.label %>
+                    <% if (opt.labelFil) { %>
+                    <span class="csm-fil">(<%= opt.labelFil %>)</span>
+                    <% } %>
+                  </span>
+                </label>
+                <% }); %>
+              </div>
+              <% if (errorMap.clientType) { %>
+              <p class="csm-field-error" role="alert"><%= errorMap.clientType %></p>
+              <% } %>
+
+              <div class="csm-subinput" id="field-college" data-conditional="college"<%= values.clientType === 'student' ? '' : ' hidden' %>>
+                <label class="csm-label" for="input-college">
+                  College <span class="csm-label__fil">(kolehiyo)</span>
+                </label>
+                <input
+                  id="input-college"
+                  class="csm-input"
+                  type="text"
+                  name="college"
+                  maxlength="150"
+                  value="<%= values.college || '' %>"
+                  autocomplete="organization"
+                  aria-invalid="<%= errorMap.college ? 'true' : 'false' %>"
+                >
+                <% if (errorMap.college) { %>
+                <p class="csm-field-error" role="alert"><%= errorMap.college %></p>
+                <% } %>
+              </div>
+
+              <div class="csm-subinput" id="field-clientTypeOther" data-conditional="clientTypeOther"<%= values.clientType === 'others' ? '' : ' hidden' %>>
+                <label class="csm-label" for="input-clientTypeOther">
+                  Others (please specify)
+                </label>
+                <input
+                  id="input-clientTypeOther"
+                  class="csm-input"
+                  type="text"
+                  name="clientTypeOther"
+                  maxlength="120"
+                  value="<%= values.clientTypeOther || '' %>"
+                  aria-invalid="<%= errorMap.clientTypeOther ? 'true' : 'false' %>"
+                >
+                <% if (errorMap.clientTypeOther) { %>
+                <p class="csm-field-error" role="alert"><%= errorMap.clientTypeOther %></p>
+                <% } %>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="csm-col-3 csm-field" id="field-age">
+            <label class="csm-label" for="input-age">
+              <%= form.ageLabel %> <span class="csm-label__fil">(<%= form.ageLabelFil %>)</span>
+            </label>
+            <input
+              id="input-age"
+              class="csm-input"
+              type="number"
+              name="age"
+              min="1"
+              max="120"
+              inputmode="numeric"
+              value="<%= values.age || '' %>"
+              required
+              aria-invalid="<%= errorMap.age ? 'true' : 'false' %>"
+            >
+            <% if (errorMap.age) { %>
+            <p class="csm-field-error" role="alert"><%= errorMap.age %></p>
+            <% } %>
+          </div>
+
+          <div class="csm-col-6 csm-field" id="field-sex">
+            <fieldset class="csm-section">
+              <legend class="csm-label">
+                <%= form.sexLabel %> <span class="csm-label__fil">(<%= form.sexLabelFil %>)</span>
+              </legend>
+              <div class="csm-choice-inline">
+                <% form.sexOptions.forEach(function (opt) { %>
+                <label class="csm-option">
+                  <input
+                    type="radio"
+                    name="sex"
+                    value="<%= opt.value %>"
+                    <%= values.sex === opt.value ? 'checked' : '' %>
+                    required
+                  >
+                  <span class="csm-option__text"><%= opt.label %> <span class="csm-label__fil">(<%= opt.labelFil %>)</span></span>
+                </label>
+                <% }); %>
+              </div>
+              <% if (errorMap.sex) { %>
+              <p class="csm-field-error" role="alert"><%= errorMap.sex %></p>
+              <% } %>
+            </fieldset>
+          </div>
+
+          <div class="csm-col-3 csm-field" id="field-visitDate">
+            <label class="csm-label" for="input-visitDate">
+              <%= form.dateLabel %> <span class="csm-label__fil">(<%= form.dateLabelFil %>)</span>
+            </label>
+            <input
+              id="input-visitDate"
+              class="csm-input"
+              type="date"
+              name="visitDate"
+              value="<%= values.visitDate || '' %>"
+              required
+              aria-invalid="<%= errorMap.visitDate ? 'true' : 'false' %>"
+              aria-describedby="hint-visitDate"
+            >
+            <p class="csm-hint" id="hint-visitDate">(<%= form.dateHint %>)</p>
+            <% if (errorMap.visitDate) { %>
+            <p class="csm-field-error" role="alert"><%= errorMap.visitDate %></p>
+            <% } %>
+          </div>
+
+          <div class="csm-col-6 csm-field" id="field-officeVisited">
+            <label class="csm-label" for="input-officeVisited">
+              <%= form.officeVisitedLabel %> <span class="csm-label__fil">(<%= form.officeVisitedLabelFil %>)</span>
+            </label>
+            <input
+              id="input-officeVisited"
+              class="csm-input"
+              type="text"
+              name="officeVisited"
+              maxlength="150"
+              value="<%= values.officeVisited || '' %>"
+              required
+              aria-invalid="<%= errorMap.officeVisited ? 'true' : 'false' %>"
+            >
+            <% if (errorMap.officeVisited) { %>
+            <p class="csm-field-error" role="alert"><%= errorMap.officeVisited %></p>
+            <% } %>
+          </div>
+
+          <div class="csm-col-6 csm-field" id="field-serviceAvailed">
+            <label class="csm-label" for="input-serviceAvailed">
+              <%= form.serviceAvailedLabel %> <span class="csm-label__fil">(<%= form.serviceAvailedLabelFil %>)</span>
+            </label>
+            <input
+              id="input-serviceAvailed"
+              class="csm-input"
+              type="text"
+              name="serviceAvailed"
+              maxlength="200"
+              value="<%= values.serviceAvailed || '' %>"
+              required
+              aria-invalid="<%= errorMap.serviceAvailed ? 'true' : 'false' %>"
+            >
+            <% if (errorMap.serviceAvailed) { %>
+            <p class="csm-field-error" role="alert"><%= errorMap.serviceAvailed %></p>
+            <% } %>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- Section 2: Citizen's Charter (CC1–CC3) -->
+      <fieldset class="csm-section">
+        <legend class="csm-section__legend">Citizen’s Charter (CC)</legend>
+        <p class="csm-instructions"><%= form.ccInstructions %></p>
+
+        <% form.ccQuestions.forEach(function (q) { %>
+        <fieldset
+          class="csm-cc-block"
+          id="field-<%= q.id %>"
+          <%- q.conditionalOnCc1 ? 'data-cc-conditional="true"' : '' %>
+        >
+          <legend class="csm-cc-legend">
+            <span class="csm-cc-code"><%= q.code %></span><%= q.prompt %>
+            <span class="csm-fil">(<%= q.promptFil %>)</span>
+          </legend>
+          <% if (q.conditionalOnCc1) { %>
+          <p class="csm-hint" data-cc-note<%= values.cc1 === '4' ? '' : ' hidden' %>>
+            Not required because you selected option 4 in CC1.
+          </p>
+          <% } %>
+          <div class="csm-choice-stack">
+            <% q.options.forEach(function (opt) { %>
+            <label class="csm-option">
+              <input
+                type="radio"
+                name="<%= q.id %>"
+                value="<%= opt.value %>"
+                <%= values[q.id] === opt.value ? 'checked' : '' %>
+              >
+              <span class="csm-option__text">
+                <%= opt.label %>
+                <span class="csm-fil">(<%= opt.labelFil %>)</span>
+              </span>
+            </label>
+            <% }); %>
+          </div>
+          <% if (errorMap[q.id]) { %>
+          <p class="csm-field-error" role="alert"><%= errorMap[q.id] %></p>
+          <% } %>
+        </fieldset>
+        <% }); %>
+      </fieldset>
+
+      <!-- Section 3: Service Quality Dimensions (SQD0–SQD8) -->
+      <fieldset class="csm-section">
+        <legend class="csm-section__legend"><%= form.sqdHeading %></legend>
+        <p class="csm-instructions"><%= form.sqdInstructions %></p>
+
+        <ul class="csm-sqd-legend" aria-label="Rating scale legend">
+          <% form.sqdScale.forEach(function (col) { %>
+          <li class="csm-sqd-legend__item">
+            <span class="csm-sqd-legend__code"><%= col.code %></span>
+            <span class="csm-sqd-legend__text">
+              <strong><%= col.label %></strong>
+              <span class="csm-sqd-legend__fil">(<%= col.labelFil %>)</span>
+            </span>
+          </li>
+          <% }); %>
+        </ul>
+
+        <div class="csm-sqd-table-wrap">
+          <table class="csm-sqd-table">
+            <thead>
+              <tr>
+                <th scope="col" class="csm-sqd-col-statement"><%= form.sqdHeading %></th>
+                <% form.sqdScale.forEach(function (col) { %>
+                <th scope="col">
+                  <span class="csm-sqd-col-num"><%= col.code %></span>
+                  <span class="csm-sqd-col-label"><%= col.label %></span>
+                </th>
+                <% }); %>
+              </tr>
+            </thead>
+            <tbody>
+              <% form.sqdQuestions.forEach(function (q) { %>
+              <tr id="field-<%= q.id %>" class="<%= errorMap[q.id] ? 'has-error' : '' %>">
+                <th scope="row" class="csm-sqd-prompt">
+                  <strong><%= q.code %>.</strong> <%= q.prompt %>
+                  <span class="csm-fil">(<%= q.promptFil %>)</span>
+                  <% if (errorMap[q.id]) { %>
+                  <span class="csm-field-error" role="alert"><%= errorMap[q.id] %></span>
+                  <% } %>
+                </th>
+                <% form.sqdScale.forEach(function (col) { %>
+                <td class="csm-sqd-cell">
+                  <label class="csm-sqd-label">
+                    <input
+                      type="radio"
+                      name="<%= q.id %>"
+                      value="<%= col.value %>"
+                      aria-label="<%= q.code %>: <%= col.label %> (<%= col.labelFil %>)"
+                      <%= values[q.id] === col.value ? 'checked' : '' %>
+                    >
+                    <span class="csm-sqd-mobile-text">
+                      <strong><%= col.code %></strong> <%= col.label %>
+                      <span class="csm-sqd-mobile-fil">(<%= col.labelFil %>)</span>
+                    </span>
+                  </label>
+                </td>
+                <% }); %>
+              </tr>
+              <% }); %>
+            </tbody>
+          </table>
+        </div>
+      </fieldset>
+
+      <!-- Section 4: Suggestions & Optional Email -->
+      <fieldset class="csm-section">
+        <legend class="csm-section__legend">Suggestions &amp; Contact</legend>
+
+        <div class="csm-grid">
+          <div class="csm-col-12 csm-field" id="field-suggestions">
+            <label class="csm-label" for="input-suggestions">
+              <%= form.suggestionsLabel %>
+              <span class="csm-label__fil">(<%= form.suggestionsLabelFil %>):</span>
+            </label>
+            <textarea
+              id="input-suggestions"
+              class="csm-textarea"
+              name="suggestions"
+              maxlength="2000"
+              aria-invalid="<%= errorMap.suggestions ? 'true' : 'false' %>"
+            ><%= values.suggestions || '' %></textarea>
+            <% if (errorMap.suggestions) { %>
+            <p class="csm-field-error" role="alert"><%= errorMap.suggestions %></p>
+            <% } %>
+          </div>
+
+          <div class="csm-col-6 csm-field" id="field-email">
+            <label class="csm-label" for="input-email">
+              <%= form.emailLabel %>:
+            </label>
+            <input
+              id="input-email"
+              class="csm-input"
+              type="email"
+              name="email"
+              maxlength="254"
+              autocomplete="email"
+              spellcheck="false"
+              placeholder="name@example.com…"
+              value="<%= values.email || '' %>"
+              aria-invalid="<%= errorMap.email ? 'true' : 'false' %>"
+            >
+            <% if (errorMap.email) { %>
+            <p class="csm-field-error" role="alert"><%= errorMap.email %></p>
+            <% } %>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="csm-footer-bar">
+        <p class="csm-thank-you"><%= form.thankYou %></p>
+        <button type="submit" class="btn btn--primary" data-busy-text="Submitting…">
+          <span data-busy-label>Submit questionnaire</span>
+        </button>
+      </div>
+    </form>
+  </article>
+</main>
+
+<%- include('../partials/footer') %>

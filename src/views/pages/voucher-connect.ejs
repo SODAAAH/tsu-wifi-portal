@@ -1,0 +1,109 @@
+<%- include('../partials/head', { title, preloadHero: false, loadCsmCss: false, loadMd5Js: true }) %>
+<%- include('../partials/header') %>
+
+<main id="main-content" class="interior-shell interior-shell--centered">
+  <div class="interior-narrow">
+    <%- include('../partials/steps', { steps }) %>
+
+    <section class="status-sheet<%= voucherError ? ' status-sheet--error' : '' %>" aria-labelledby="voucher-connect-heading">
+      <h1 id="voucher-connect-heading" class="status-sheet__heading">
+        <%= voucherError ? 'Voucher sign-in could not be completed' : 'Complete Wi-Fi voucher sign-in' %>
+      </h1>
+
+      <% if (typeof csmReceipt !== 'undefined' && csmReceipt) { %>
+      <div class="notice notice--success status-sheet__receipt" role="status">
+        Thank you for your feedback. Survey reference: <strong><%= csmReceipt.controlNo %></strong>
+      </div>
+      <% } %>
+
+      <p class="status-sheet__body">
+        <%= voucherError || 'Enter your Wi-Fi voucher credentials below to connect this device. Your password is sent directly to the campus network gateway and is not saved by this portal.' %>
+      </p>
+
+      <% if (handoff && handoff.available) { %>
+      <form
+        class="voucher-form voucher-form--standalone"
+        method="post"
+        action="<%= handoff.loginUrl %>"
+        data-hotspot-form
+        data-auth-mode="<%= handoff.authMode %>"
+        data-chap-id="<%= handoff.chapId %>"
+        data-chap-challenge="<%= handoff.chapChallenge %>"
+        novalidate
+      >
+        <input type="hidden" name="dst" value="<%= handoff.dst %>">
+        <input type="hidden" name="popup" value="<%= handoff.popup %>">
+
+        <div class="voucher-field">
+          <label class="voucher-label" for="voucher-connect-username">Voucher Username</label>
+          <input
+            id="voucher-connect-username"
+            class="voucher-input"
+            type="text"
+            name="username"
+            placeholder="Enter voucher username"
+            autocomplete="username"
+            autocapitalize="none"
+            spellcheck="false"
+            maxlength="128"
+            required
+          >
+          <p class="voucher-error" id="err-voucher-connect-username" role="alert" hidden></p>
+        </div>
+
+        <div class="voucher-field">
+          <label class="voucher-label" for="voucher-connect-password">Voucher Password</label>
+          <div class="password-wrap">
+            <input
+              id="voucher-connect-password"
+              class="voucher-input password-wrap__input"
+              type="password"
+              name="password"
+              placeholder="Enter voucher password"
+              autocomplete="current-password"
+              maxlength="256"
+              required
+            >
+            <button
+              type="button"
+              class="password-toggle"
+              data-password-toggle="voucher-connect-password"
+              aria-pressed="false"
+              aria-label="Show password"
+            >
+              <svg data-eye-open width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+              <svg data-eye-closed hidden width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+                <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-6.4 0-10-7-10-7a21.8 21.8 0 0 1 5.06-5.94"></path>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c6.4 0 10 7 10 7a21.8 21.8 0 0 1-2.16 3.19"></path>
+                <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path>
+                <line x1="1" y1="1" x2="23" y2="23"></line>
+              </svg>
+            </button>
+          </div>
+          <p class="voucher-error" id="err-voucher-connect-password" role="alert" hidden></p>
+        </div>
+
+        <div class="status-sheet__actions">
+          <button type="submit" class="btn btn--voucher">
+            <span data-busy-label>Continue with Voucher</span>
+          </button>
+          <a class="btn btn--secondary" href="/help">Connection help</a>
+        </div>
+      </form>
+      <% } else { %>
+      <div class="notice notice--error voucher-unavail-note" role="alert">
+        <%= (handoff && handoff.message) || 'We couldn’t complete your connection. Please try again.' %>
+      </div>
+      <div class="status-sheet__actions">
+        <a class="btn btn--primary" href="/">Return to sign-in</a>
+        <a class="btn btn--secondary" href="/help">Connection help</a>
+      </div>
+      <% } %>
+    </section>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

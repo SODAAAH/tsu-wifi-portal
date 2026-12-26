@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tarlac State University | Campus Wi-Fi</title>
+  <meta http-equiv="pragma" content="no-cache">
+  <meta http-equiv="expires" content="-1">
+  <!--
+    TEMPLATE ONLY — Do NOT upload to a production MikroTik router without OMIS authorization.
+    Replace https://PORTAL_HOST with the approved TSU Wi-Fi portal origin.
+    Preserves official RouterOS HotSpot variables without transmitting passwords in query strings.
+  -->
+  <style>
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #520000; color: #fff; display: flex; min-height: 100vh; align-items: center; justify-content: center; padding: 1.5rem; }
+    .box { max-width: 24rem; text-align: center; }
+    a { color: #ffc632; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Tarlac State University</h1>
+    <p>Opening the Campus Wi-Fi Portal&hellip;</p>
+    <form id="portal-bridge" method="get" action="https://PORTAL_HOST/">
+      <input type="hidden" name="link-login-only" value="$(link-login-only)">
+      <input type="hidden" name="link-logout" value="$(link-logout)">
+      <input type="hidden" name="link-orig" value="$(link-orig)">
+      <input type="hidden" name="chap-id" value="$(chap-id)">
+      <input type="hidden" name="chap-challenge" value="$(chap-challenge)">
+      <input type="hidden" name="popup" value="$(popup)">
+      <input type="hidden" name="logged-in" value="$(logged-in)">
+      $(if error)
+      <input type="hidden" name="error" value="$(error)">
+      $(endif)
+      <noscript><button type="submit">Continue to Wi-Fi Portal</button></noscript>
+    </form>
+  </div>
+  <script>
+    (function () {
+      var f = document.getElementById('portal-bridge');
+      if (f) f.submit();
+    })();
+  </script>
+</body>
+</html>
